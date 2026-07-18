@@ -2,6 +2,7 @@ cam_sources = files(
   'main.vala',
   'application.vala',
   'window.vala',
+  'photo_naming.vala',
 )
 
 executable('cam', cam_sources,
