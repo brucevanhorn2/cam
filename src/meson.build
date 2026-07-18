@@ -3,6 +3,8 @@ cam_sources = files(
   'application.vala',
   'window.vala',
   'photo_naming.vala',
+  'camera_device.vala',
+  'camera_labeler.vala',
 )
 
 executable('cam', cam_sources,
