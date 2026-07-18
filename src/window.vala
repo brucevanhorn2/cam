@@ -4,6 +4,8 @@ namespace Cam {
         private Gtk.Stack content_stack;
         private Gtk.Picture picture;
         private Gtk.Button switch_button;
+        private Gtk.Revealer flash_revealer;
+        private Adw.ToastOverlay toast_overlay;
 
         public Window (Adw.Application app) {
             Object (
@@ -16,6 +18,8 @@ namespace Cam {
             manager = new CameraManager ();
             manager.preview_ready.connect (on_preview_ready);
             manager.pipeline_error.connect (on_pipeline_error);
+            manager.photo_captured.connect (on_photo_captured);
+            manager.photo_capture_failed.connect (on_photo_capture_failed);
 
             build_ui ();
 
@@ -62,6 +66,34 @@ namespace Cam {
             switch_button.clicked.connect (() => manager.switch_camera ());
             overlay.add_overlay (switch_button);
 
+            var shutter_button = new Gtk.Button ();
+            shutter_button.set_icon_name ("camera-photo-symbolic");
+            shutter_button.set_tooltip_text ("Take photo");
+            shutter_button.add_css_class ("circular");
+            shutter_button.add_css_class ("suggested-action");
+            shutter_button.set_halign (Gtk.Align.CENTER);
+            shutter_button.set_valign (Gtk.Align.END);
+            shutter_button.set_margin_bottom (24);
+            shutter_button.clicked.connect (() => manager.capture_photo ());
+            overlay.add_overlay (shutter_button);
+
+            var flash = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0);
+            flash.add_css_class ("cam-flash");
+            // GTK4 CSS rejects percentage values for min-width/min-height (see
+            // data/cam.css), so the flash box would otherwise collapse to its
+            // default zero natural size and never actually cover the preview.
+            // hexpand/vexpand is GTK4's real mechanism for "fill the overlay":
+            // Gtk.Overlay allocates an overlay child its own full size when the
+            // child requests expansion.
+            flash.set_hexpand (true);
+            flash.set_vexpand (true);
+            flash_revealer = new Gtk.Revealer ();
+            flash_revealer.set_child (flash);
+            flash_revealer.set_transition_type (Gtk.RevealerTransitionType.CROSSFADE);
+            flash_revealer.set_transition_duration (150);
+            flash_revealer.set_reveal_child (false);
+            overlay.add_overlay (flash_revealer);
+
             content_stack.add_named (overlay, "preview");
 
             var empty_state = new Adw.StatusPage ();
@@ -77,7 +109,10 @@ namespace Cam {
             content_stack.add_named (error_state, "error");
 
             toolbar_view.set_content (content_stack);
-            set_content (toolbar_view);
+
+            toast_overlay = new Adw.ToastOverlay ();
+            toast_overlay.set_child (toolbar_view);
+            set_content (toast_overlay);
         }
 
         private void on_preview_ready (Gdk.Paintable paintable) {
@@ -96,7 +131,25 @@ namespace Cam {
                 manager.switch_camera ();
                 return true;
             }
+            if (keyval == Gdk.Key.space || keyval == Gdk.Key.Return) {
+                manager.capture_photo ();
+                return true;
+            }
             return false;
+        }
+
+        private void on_photo_captured (string path) {
+            flash_revealer.set_reveal_child (true);
+            Timeout.add (150, () => {
+                flash_revealer.set_reveal_child (false);
+                return false;
+            });
+
+            toast_overlay.add_toast (new Adw.Toast ("Saved %s".printf (Path.get_basename (path))));
+        }
+
+        private void on_photo_capture_failed (string message) {
+            toast_overlay.add_toast (new Adw.Toast ("Couldn't save photo: %s".printf (message)));
         }
     }
 }

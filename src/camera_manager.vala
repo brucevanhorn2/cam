@@ -37,6 +37,51 @@ namespace Cam {
             build_pipeline (devices[current_index].path);
         }
 
+        public void capture_photo () {
+            if (capture_valve == null || capture_sink == null) {
+                photo_capture_failed ("Camera is not ready");
+                return;
+            }
+
+            string dir = PhotoNaming.photos_directory ();
+            if (DirUtils.create_with_parents (dir, 0755) != 0 && !FileUtils.test (dir, FileTest.IS_DIR)) {
+                photo_capture_failed ("Could not create %s".printf (dir));
+                return;
+            }
+
+            string filename = PhotoNaming.generate_filename (new DateTime.now_local ());
+            string full_path = Path.build_filename (dir, filename);
+
+            var valve = capture_valve;
+            var sink = capture_sink;
+
+            sink.set_state (Gst.State.NULL);
+            sink.set_property ("location", full_path);
+            sink.set_state (Gst.State.PLAYING);
+
+            var sink_pad = sink.get_static_pad ("sink");
+            sink_pad.add_probe (Gst.PadProbeType.BUFFER, (pad, info) => {
+                Idle.add (() => {
+                    valve.set_property ("drop", true);
+                    // filesink buffers its writes internally (stdio-style) and only
+                    // flushes/closes the underlying file on a state change away from
+                    // PLAYING/PAUSED. Without this, the just-captured file would stay
+                    // open with unflushed data - a 0-byte file on disk - until the
+                    // *next* capture_photo() call reopens the sink (its leading
+                    // `sink.set_state (Gst.State.NULL)`). If the user never takes
+                    // another photo (e.g. quits right after this one), that photo
+                    // would be silently lost. Closing it here immediately guarantees
+                    // every capture is fully flushed to disk on its own.
+                    sink.set_state (Gst.State.NULL);
+                    photo_captured (full_path);
+                    return false;
+                });
+                return Gst.PadProbeReturn.REMOVE;
+            });
+
+            valve.set_property ("drop", false);
+        }
+
         private void build_pipeline (string device_path) {
             var src = Gst.ElementFactory.make ("v4l2src", "src");
             var convert = Gst.ElementFactory.make ("videoconvert", "convert");
@@ -112,7 +157,15 @@ namespace Cam {
                 GLib.Error err;
                 string debug_info;
                 message.parse_error (out err, out debug_info);
-                pipeline_error (err.message);
+
+                if (capture_sink != null && message.src == capture_sink) {
+                    if (capture_valve != null) {
+                        capture_valve.set_property ("drop", true);
+                    }
+                    photo_capture_failed (err.message);
+                } else {
+                    pipeline_error (err.message);
+                }
             }
             return true;
         }
