@@ -66,15 +66,18 @@ namespace Cam {
                 capture_queue, valve, jpeg, sink);
 
             if (!src.link (convert) || !convert.link (tee)) {
+                teardown_pipeline ();
                 pipeline_error ("Failed to link camera source");
                 return;
             }
             if (!tee.link (preview_queue) || !preview_queue.link (preview_sink)) {
+                teardown_pipeline ();
                 pipeline_error ("Failed to link preview branch");
                 return;
             }
             if (!tee.link (capture_queue) || !capture_queue.link (valve) ||
                 !valve.link (jpeg) || !jpeg.link (sink)) {
+                teardown_pipeline ();
                 pipeline_error ("Failed to link capture branch");
                 return;
             }
