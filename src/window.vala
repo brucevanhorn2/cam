@@ -47,6 +47,13 @@ namespace Cam {
             var toolbar_view = new Adw.ToolbarView ();
             toolbar_view.add_top_bar (header);
 
+            switch_button = new Gtk.Button ();
+            switch_button.set_icon_name ("view-refresh-symbolic");
+            switch_button.set_tooltip_text ("Switch camera");
+            switch_button.add_css_class ("circular");
+            switch_button.clicked.connect (() => manager.switch_camera ());
+            header.pack_end (switch_button);
+
             content_stack = new Gtk.Stack ();
 
             picture = new Gtk.Picture ();
@@ -54,17 +61,6 @@ namespace Cam {
 
             var overlay = new Gtk.Overlay ();
             overlay.set_child (picture);
-
-            switch_button = new Gtk.Button ();
-            switch_button.set_icon_name ("view-refresh-symbolic");
-            switch_button.set_tooltip_text ("Switch camera");
-            switch_button.add_css_class ("circular");
-            switch_button.set_halign (Gtk.Align.END);
-            switch_button.set_valign (Gtk.Align.START);
-            switch_button.set_margin_top (12);
-            switch_button.set_margin_end (12);
-            switch_button.clicked.connect (() => manager.switch_camera ());
-            overlay.add_overlay (switch_button);
 
             var shutter_button = new Gtk.Button ();
             shutter_button.set_icon_name ("camera-photo-symbolic");
@@ -105,7 +101,6 @@ namespace Cam {
             var error_state = new Adw.StatusPage ();
             error_state.set_icon_name ("dialog-error-symbolic");
             error_state.set_title ("Camera Error");
-            error_state.set_name ("error-status-page");
             content_stack.add_named (error_state, "error");
 
             toolbar_view.set_content (content_stack);
