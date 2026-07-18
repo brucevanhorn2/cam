@@ -11,7 +11,7 @@ namespace Cam {
             base.startup ();
 
             var provider = new Gtk.CssProvider ();
-            provider.load_from_path (Path.build_filename (Environment.get_current_dir (), "data", "cam.css"));
+            provider.load_from_path (Path.build_filename (Cam.Config.DATADIR, "cam.css"));
             Gtk.StyleContext.add_provider_for_display (
                 Gdk.Display.get_default (),
                 provider,

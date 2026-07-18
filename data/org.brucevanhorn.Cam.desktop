@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Camera
+Comment=Take photos with your built-in cameras
+Exec=cam
+Icon=camera-photo-symbolic
+Terminal=false
+Categories=Graphics;Photography;
