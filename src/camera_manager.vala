@@ -28,6 +28,15 @@ namespace Cam {
             build_pipeline (devices[current_index].path);
         }
 
+        public void switch_camera () {
+            if (devices.length < 2) {
+                return;
+            }
+            teardown_pipeline ();
+            current_index = (current_index + 1) % devices.length;
+            build_pipeline (devices[current_index].path);
+        }
+
         private void build_pipeline (string device_path) {
             var src = Gst.ElementFactory.make ("v4l2src", "src");
             var convert = Gst.ElementFactory.make ("videoconvert", "convert");
