@@ -561,7 +561,7 @@ namespace Cam {
             return true;
         }
 
-        protected void teardown_pipeline () {
+        private void teardown_pipeline () {
             if (pipeline == null) {
                 return;
             }
@@ -584,9 +584,9 @@ Replace the full contents of `src/window.vala`:
 ```vala
 namespace Cam {
     public class Window : Adw.ApplicationWindow {
-        protected CameraManager manager;
-        protected Gtk.Stack content_stack;
-        protected Gtk.Picture picture;
+        private CameraManager manager;
+        private Gtk.Stack content_stack;
+        private Gtk.Picture picture;
 
         public Window (Adw.Application app) {
             Object (
@@ -610,7 +610,7 @@ namespace Cam {
             }
         }
 
-        protected virtual void build_ui () {
+        private void build_ui () {
             var header = new Adw.HeaderBar ();
             var toolbar_view = new Adw.ToolbarView ();
             toolbar_view.add_top_bar (header);
@@ -637,12 +637,12 @@ namespace Cam {
             set_content (toolbar_view);
         }
 
-        protected virtual void on_preview_ready (Gdk.Paintable paintable) {
+        private void on_preview_ready (Gdk.Paintable paintable) {
             picture.set_paintable (paintable);
             content_stack.set_visible_child_name ("preview");
         }
 
-        protected virtual void on_pipeline_error (string message) {
+        private void on_pipeline_error (string message) {
             var error_page = (Adw.StatusPage) content_stack.get_child_by_name ("error");
             error_page.set_description (message);
             content_stack.set_visible_child_name ("error");
@@ -701,7 +701,7 @@ Modify `src/window.vala`:
 
 Add a field near `picture`:
 ```vala
-        protected Gtk.Button switch_button;
+        private Gtk.Button switch_button;
 ```
 
 In `build_ui ()`, after `content_stack.add_named (picture, "preview");`, wrap `picture` in an overlay and add the switch button:
@@ -735,7 +735,7 @@ At the end of the constructor, after the `if (!manager.has_cameras ())` block, a
 
 Add the key handler method to the class:
 ```vala
-        protected virtual bool on_key_pressed (Gtk.EventControllerKey controller, uint keyval, uint keycode, Gdk.ModifierType state) {
+        private bool on_key_pressed (Gtk.EventControllerKey controller, uint keyval, uint keycode, Gdk.ModifierType state) {
             if (keyval == Gdk.Key.c || keyval == Gdk.Key.C) {
                 manager.switch_camera ();
                 return true;
@@ -841,8 +841,8 @@ Modify `src/window.vala`:
 
 Add fields near `switch_button`:
 ```vala
-        protected Gtk.Revealer flash_revealer;
-        protected Adw.ToastOverlay toast_overlay;
+        private Gtk.Revealer flash_revealer;
+        private Adw.ToastOverlay toast_overlay;
 ```
 
 In the constructor, connect the two new manager signals alongside the existing ones:
@@ -896,7 +896,7 @@ Extend `on_key_pressed` to handle the shutter keys — replace its body with:
 
 Add the two new signal handlers to the class:
 ```vala
-        protected virtual void on_photo_captured (string path) {
+        private void on_photo_captured (string path) {
             flash_revealer.set_reveal_child (true);
             Timeout.add (150, () => {
                 flash_revealer.set_reveal_child (false);
@@ -906,7 +906,7 @@ Add the two new signal handlers to the class:
             toast_overlay.add_toast (new Adw.Toast ("Saved %s".printf (Path.get_basename (path))));
         }
 
-        protected virtual void on_photo_capture_failed (string message) {
+        private void on_photo_capture_failed (string message) {
             toast_overlay.add_toast (new Adw.Toast ("Couldn't save photo: %s".printf (message)));
         }
 ```
