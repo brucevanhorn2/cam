@@ -1,0 +1,1425 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "cam",
+    "languages": [
+      "vala",
+      "build",
+      "css",
+      "desktop",
+      "in",
+      "json",
+      "markdown"
+    ],
+    "frameworks": [
+      "GTK4",
+      "libadwaita",
+      "GStreamer",
+      "Meson"
+    ],
+    "description": "cam is a GTK4/libadwaita camera application written in Vala that uses GStreamer for video capture, built with the Meson build system.",
+    "analyzedAt": "2026-07-19T02:00:17.100408Z",
+    "gitCommitHash": "e8459d2c3f9b67645381d64ee6a514f42c8320ec"
+  },
+  "nodes": [
+    {
+      "id": "file:.understand-anything/.understandignore",
+      "type": "file",
+      "name": ".understandignore",
+      "filePath": ".understand-anything/.understandignore",
+      "summary": "Ignore-pattern file for the Understand-Anything analysis tool, with commented-out gitignore-style globs for excluding build artifacts, docs, and test files from the knowledge graph scan.",
+      "tags": [
+        "configuration",
+        "tooling",
+        "ignore-patterns"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.understand-anything/config.json",
+      "type": "config",
+      "name": "config.json",
+      "filePath": ".understand-anything/config.json",
+      "summary": "Single-key configuration for the Understand-Anything tool setting the analysis output language to English.",
+      "tags": [
+        "configuration",
+        "tooling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data/cam.css",
+      "type": "file",
+      "name": "cam.css",
+      "filePath": "data/cam.css",
+      "summary": "Minimal GTK4 stylesheet defining the white background used for the shutter-flash overlay animation shown after a photo is captured.",
+      "tags": [
+        "stylesheet",
+        "ui",
+        "gtk4",
+        "css"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data/meson.build",
+      "type": "file",
+      "name": "meson.build",
+      "filePath": "data/meson.build",
+      "summary": "Meson build fragment that installs the desktop entry and application stylesheet into the system data directories.",
+      "tags": [
+        "build-system",
+        "meson",
+        "installation",
+        "packaging"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data/org.brucevanhorn.Cam.desktop",
+      "type": "file",
+      "name": "org.brucevanhorn.Cam.desktop",
+      "filePath": "data/org.brucevanhorn.Cam.desktop",
+      "summary": "GNOME desktop entry that registers the installed 'cam' binary as a launchable 'Camera' application in the app grid.",
+      "tags": [
+        "desktop-entry",
+        "packaging",
+        "gnome",
+        "metadata"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/superpowers/plans/2026-07-17-native-camera-app.md",
+      "type": "document",
+      "name": "2026-07-17-native-camera-app.md",
+      "filePath": "docs/superpowers/plans/2026-07-17-native-camera-app.md",
+      "summary": "Detailed nine-task implementation plan for the native camera app, covering build setup, project scaffolding, photo naming, camera discovery/labeling, live preview wiring, camera switching, photo capture, pipeline error handling, and desktop packaging.",
+      "tags": [
+        "documentation",
+        "implementation-plan",
+        "planning"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/superpowers/specs/2026-07-17-native-camera-app-design.md",
+      "type": "document",
+      "name": "2026-07-17-native-camera-app-design.md",
+      "filePath": "docs/superpowers/specs/2026-07-17-native-camera-app-design.md",
+      "summary": "Approved design spec for a native GTK4/libadwaita camera app targeting the Getac V110 G3, covering architecture, camera discovery/switching, photo capture, UI layout, error handling, and future QR-detection extensibility.",
+      "tags": [
+        "documentation",
+        "design-spec",
+        "architecture"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:meson.build",
+      "type": "file",
+      "name": "meson.build",
+      "filePath": "meson.build",
+      "summary": "Root Meson project definition declaring the Vala/C project, its GTK4/libadwaita/GStreamer dependencies, and the src/data/tests subdirectories.",
+      "tags": [
+        "build-system",
+        "meson",
+        "entry-point",
+        "dependencies"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/application.vala",
+      "type": "file",
+      "name": "application.vala",
+      "filePath": "src/application.vala",
+      "summary": "Defines the Cam.Application GTK/libadwaita application class that loads the app stylesheet on startup and creates the main window on activation.",
+      "tags": [
+        "entry-point",
+        "application",
+        "gtk4",
+        "libadwaita"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/camera_device.vala",
+      "type": "file",
+      "name": "camera_device.vala",
+      "filePath": "src/camera_device.vala",
+      "summary": "Defines the simple CameraDevice data model holding a V4L2 device path and its human-readable label.",
+      "tags": [
+        "data-model",
+        "value-object",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/camera_discovery.vala",
+      "type": "file",
+      "name": "camera_discovery.vala",
+      "filePath": "src/camera_discovery.vala",
+      "summary": "Enumerates capture-capable V4L2 camera device paths via GStreamer's device monitor, handling both plain V4L2 and PipeWire-wrapped device property naming.",
+      "tags": [
+        "device-discovery",
+        "gstreamer",
+        "hardware",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/camera_labeler.vala",
+      "type": "file",
+      "name": "camera_labeler.vala",
+      "filePath": "src/camera_labeler.vala",
+      "summary": "Assigns sequential human-readable labels ('Camera 1', 'Camera 2', ...) to discovered camera device paths.",
+      "tags": [
+        "utility",
+        "labeling",
+        "data-model",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/camera_manager.vala",
+      "type": "file",
+      "name": "camera_manager.vala",
+      "filePath": "src/camera_manager.vala",
+      "summary": "Core camera orchestration class that builds and tears down GStreamer preview/capture pipelines, handles camera switching, photo capture with JPEG encoding, and pipeline error reporting via signals.",
+      "tags": [
+        "service",
+        "gstreamer",
+        "state-machine",
+        "pipeline",
+        "core-logic"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Uses a tee'd GStreamer pipeline (v4l2src -> videoconvert -> tee -> [preview branch via gtk4paintablesink, capture branch via valve/jpegenc/filesink]) with a pad probe to synchronize valve closing and sink flush during capture."
+    },
+    {
+      "id": "file:src/config.vala.in",
+      "type": "file",
+      "name": "config.vala.in",
+      "filePath": "src/config.vala.in",
+      "summary": "Meson configure_file template that generates the Cam.Config namespace with the install-time DATADIR path substituted in at build time.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "template",
+        "meson"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main.vala",
+      "type": "file",
+      "name": "main.vala",
+      "filePath": "src/main.vala",
+      "summary": "Program entry point that initializes GStreamer and runs the Cam.Application GTK application.",
+      "tags": [
+        "entry-point",
+        "bootstrap"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/meson.build",
+      "type": "file",
+      "name": "meson.build",
+      "filePath": "src/meson.build",
+      "summary": "Meson build fragment that compiles all Vala sources plus the generated config.vala into the 'cam' executable, linking GTK4, libadwaita, and GStreamer dependencies.",
+      "tags": [
+        "build-system",
+        "meson",
+        "entry-point",
+        "dependencies"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/photo_naming.vala",
+      "type": "file",
+      "name": "photo_naming.vala",
+      "filePath": "src/photo_naming.vala",
+      "summary": "Generates timestamped JPEG filenames (IMG_YYYYMMDD_HHMMSS.jpg) and resolves the user's Pictures directory for saving captured photos.",
+      "tags": [
+        "utility",
+        "file-naming",
+        "filesystem",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/window.vala",
+      "type": "file",
+      "name": "window.vala",
+      "filePath": "src/window.vala",
+      "summary": "Main Adw.ApplicationWindow that builds the camera-first UI (live preview, shutter and switch buttons, shutter-flash overlay, empty/error states), wires camera-manager signals to UI updates, and handles keyboard shortcuts.",
+      "tags": [
+        "ui",
+        "window",
+        "gtk4",
+        "libadwaita",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/meson.build",
+      "type": "file",
+      "name": "meson.build",
+      "filePath": "tests/meson.build",
+      "summary": "Meson build fragment defining two standalone test executables that compile and run the photo-naming and camera-labeler unit tests against their corresponding production Vala sources.",
+      "tags": [
+        "build-system",
+        "meson",
+        "test",
+        "testing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_camera_labeler.vala",
+      "type": "file",
+      "name": "test_camera_labeler.vala",
+      "filePath": "tests/test_camera_labeler.vala",
+      "summary": "GLib.Test unit tests verifying CameraLabeler.assign_labels assigns sequential labels in discovery order and handles an empty device list.",
+      "tags": [
+        "test",
+        "unit-test",
+        "glib-test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_photo_naming.vala",
+      "type": "file",
+      "name": "test_photo_naming.vala",
+      "filePath": "tests/test_photo_naming.vala",
+      "summary": "GLib.Test unit tests verifying PhotoNaming.generate_filename produces correctly formatted and zero-padded timestamped filenames.",
+      "tags": [
+        "test",
+        "unit-test",
+        "glib-test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/application.vala:Application",
+      "type": "class",
+      "name": "Application",
+      "filePath": "src/application.vala",
+      "lineRange": [
+        2,
+        26
+      ],
+      "summary": "GTK/libadwaita Application subclass that loads the CSS stylesheet from the installed data directory on startup and instantiates the main Window on activation.",
+      "tags": [
+        "application",
+        "entry-point",
+        "gtk4"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/application.vala:startup",
+      "type": "function",
+      "name": "startup",
+      "filePath": "src/application.vala",
+      "lineRange": [
+        10,
+        20
+      ],
+      "summary": "Overrides GApplication startup to register the app's CSS provider (loaded from Cam.Config.DATADIR/cam.css) with the default display.",
+      "tags": [
+        "lifecycle",
+        "styling",
+        "gtk4"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/camera_device.vala:CameraDevice",
+      "type": "class",
+      "name": "CameraDevice",
+      "filePath": "src/camera_device.vala",
+      "lineRange": [
+        2,
+        9
+      ],
+      "summary": "Immutable GLib.Object holding a camera's device path and display label, constructed once during discovery/labeling.",
+      "tags": [
+        "data-model",
+        "value-object"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/camera_discovery.vala:CameraDiscovery",
+      "type": "class",
+      "name": "CameraDiscovery",
+      "filePath": "src/camera_discovery.vala",
+      "lineRange": [
+        2,
+        41
+      ],
+      "summary": "Static helper class wrapping GStreamer's DeviceMonitor to enumerate video-source device paths.",
+      "tags": [
+        "device-discovery",
+        "gstreamer",
+        "hardware"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/camera_discovery.vala:discover_capture_device_paths",
+      "type": "function",
+      "name": "discover_capture_device_paths",
+      "filePath": "src/camera_discovery.vala",
+      "lineRange": [
+        3,
+        40
+      ],
+      "summary": "Starts a GStreamer device monitor filtered to Video/Source devices and extracts each device's filesystem path, reading either the 'device.path' or PipeWire's 'api.v4l2.path' property depending on backend.",
+      "tags": [
+        "gstreamer",
+        "device-discovery",
+        "hardware",
+        "utility"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Handles a PipeWire-vs-plain-V4L2 property naming discrepancy so device paths resolve correctly on PipeWire-backed systems."
+    },
+    {
+      "id": "class:src/camera_labeler.vala:CameraLabeler",
+      "type": "class",
+      "name": "CameraLabeler",
+      "filePath": "src/camera_labeler.vala",
+      "lineRange": [
+        2,
+        10
+      ],
+      "summary": "Static helper class that converts an array of raw device paths into labeled CameraDevice objects.",
+      "tags": [
+        "utility",
+        "labeling",
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/camera_labeler.vala:assign_labels",
+      "type": "function",
+      "name": "assign_labels",
+      "filePath": "src/camera_labeler.vala",
+      "lineRange": [
+        3,
+        9
+      ],
+      "summary": "Maps each device path to a CameraDevice with a sequential 'Camera N' label based on discovery order.",
+      "tags": [
+        "utility",
+        "labeling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/camera_manager.vala:CameraManager",
+      "type": "class",
+      "name": "CameraManager",
+      "filePath": "src/camera_manager.vala",
+      "lineRange": [
+        2,
+        186
+      ],
+      "summary": "Central camera/pipeline controller exposing preview-ready, pipeline-error, and photo-captured/failed signals; owns the active GStreamer pipeline and coordinates discovery, switching, and capture.",
+      "tags": [
+        "service",
+        "state-machine",
+        "gstreamer",
+        "pipeline",
+        "core-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/camera_manager.vala:capture_photo",
+      "type": "function",
+      "name": "capture_photo",
+      "filePath": "src/camera_manager.vala",
+      "lineRange": [
+        40,
+        83
+      ],
+      "summary": "Captures a still photo by redirecting the capture-branch filesink to a timestamped path under the Pictures directory, briefly opening the valve, and closing the sink once a frame is written.",
+      "tags": [
+        "photo-capture",
+        "gstreamer",
+        "filesystem",
+        "async"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses a pad probe plus Idle.add to close the sink after the triggering buffer passes, working around GStreamer filesink's internal buffering so the JPEG is flushed to disk immediately."
+    },
+    {
+      "id": "function:src/camera_manager.vala:build_pipeline",
+      "type": "function",
+      "name": "build_pipeline",
+      "filePath": "src/camera_manager.vala",
+      "lineRange": [
+        85,
+        153
+      ],
+      "summary": "Constructs and links the tee'd GStreamer pipeline (v4l2src -> videoconvert -> tee -> preview branch via gtk4paintablesink and capture branch via valve/jpegenc/filesink) for a given device path, wiring bus-message handling and emitting the preview paintable.",
+      "tags": [
+        "gstreamer",
+        "pipeline",
+        "initialization",
+        "core-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/camera_manager.vala:on_bus_message",
+      "type": "function",
+      "name": "on_bus_message",
+      "filePath": "src/camera_manager.vala",
+      "lineRange": [
+        155,
+        171
+      ],
+      "summary": "GStreamer bus watch callback that routes ERROR messages to either the photo-capture-failed or general pipeline-error signal depending on whether the error originated from the capture sink.",
+      "tags": [
+        "event-handler",
+        "gstreamer",
+        "error-handling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/camera_manager.vala:teardown_pipeline",
+      "type": "function",
+      "name": "teardown_pipeline",
+      "filePath": "src/camera_manager.vala",
+      "lineRange": [
+        173,
+        185
+      ],
+      "summary": "Stops and releases the active GStreamer pipeline, bus watch, and cached valve/sink references before a camera switch or shutdown.",
+      "tags": [
+        "gstreamer",
+        "cleanup",
+        "lifecycle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/photo_naming.vala:PhotoNaming",
+      "type": "class",
+      "name": "PhotoNaming",
+      "filePath": "src/photo_naming.vala",
+      "lineRange": [
+        2,
+        21
+      ],
+      "summary": "Static helper class producing timestamped capture filenames and resolving the destination Pictures directory.",
+      "tags": [
+        "utility",
+        "file-naming",
+        "filesystem"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/photo_naming.vala:generate_filename",
+      "type": "function",
+      "name": "generate_filename",
+      "filePath": "src/photo_naming.vala",
+      "lineRange": [
+        3,
+        11
+      ],
+      "summary": "Formats a DateTime into an IMG_YYYYMMDD_HHMMSS.jpg filename with zero-padded components.",
+      "tags": [
+        "utility",
+        "file-naming",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/photo_naming.vala:photos_directory",
+      "type": "function",
+      "name": "photos_directory",
+      "filePath": "src/photo_naming.vala",
+      "lineRange": [
+        14,
+        19
+      ],
+      "summary": "Resolves the user's Pictures special directory, falling back to ~/Pictures if the platform doesn't define one.",
+      "tags": [
+        "utility",
+        "filesystem"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/window.vala:Window",
+      "type": "class",
+      "name": "Window",
+      "filePath": "src/window.vala",
+      "lineRange": [
+        2,
+        149
+      ],
+      "summary": "Adw.ApplicationWindow that assembles the camera-first UI, owns the CameraManager, and bridges its signals to preview updates, error states, flash animation, and toast notifications.",
+      "tags": [
+        "ui",
+        "window",
+        "gtk4",
+        "libadwaita",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/window.vala:build_ui",
+      "type": "function",
+      "name": "build_ui",
+      "filePath": "src/window.vala",
+      "lineRange": [
+        45,
+        111
+      ],
+      "summary": "Builds the window's widget tree: header bar with camera-switch button, overlay with live-preview picture, shutter button, shutter-flash revealer, and empty/error status pages inside a toast overlay.",
+      "tags": [
+        "ui",
+        "gtk4",
+        "layout",
+        "widget-tree"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/window.vala:on_key_pressed",
+      "type": "function",
+      "name": "on_key_pressed",
+      "filePath": "src/window.vala",
+      "lineRange": [
+        124,
+        134
+      ],
+      "summary": "Keyboard shortcut handler mapping 'C' to camera switching and Space/Return to photo capture.",
+      "tags": [
+        "event-handler",
+        "keyboard-shortcut",
+        "input"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main.vala:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "src/main.vala",
+      "lineRange": [
+        1,
+        5
+      ],
+      "summary": "Application entry point that initializes GStreamer and hands control to a new Cam.Application instance.",
+      "tags": [
+        "entry-point",
+        "bootstrap"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_camera_labeler.vala:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "tests/test_camera_labeler.vala",
+      "lineRange": [
+        18,
+        23
+      ],
+      "summary": "Registers and runs the CameraLabeler GLib.Test suite (sequential labeling and empty-input cases).",
+      "tags": [
+        "test",
+        "entry-point",
+        "glib-test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/test_photo_naming.vala:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "tests/test_photo_naming.vala",
+      "lineRange": [
+        15,
+        20
+      ],
+      "summary": "Registers and runs the PhotoNaming GLib.Test suite (basic filename generation and zero-padding cases).",
+      "tags": [
+        "test",
+        "entry-point",
+        "glib-test"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/application.vala",
+      "target": "class:src/application.vala:Application",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/application.vala",
+      "target": "function:src/application.vala:startup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/camera_device.vala",
+      "target": "class:src/camera_device.vala:CameraDevice",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/camera_discovery.vala",
+      "target": "class:src/camera_discovery.vala:CameraDiscovery",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/camera_discovery.vala",
+      "target": "function:src/camera_discovery.vala:discover_capture_device_paths",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/camera_labeler.vala",
+      "target": "class:src/camera_labeler.vala:CameraLabeler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/camera_labeler.vala",
+      "target": "function:src/camera_labeler.vala:assign_labels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/camera_manager.vala",
+      "target": "class:src/camera_manager.vala:CameraManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/camera_manager.vala",
+      "target": "function:src/camera_manager.vala:capture_photo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/camera_manager.vala",
+      "target": "function:src/camera_manager.vala:build_pipeline",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/camera_manager.vala",
+      "target": "function:src/camera_manager.vala:on_bus_message",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/camera_manager.vala",
+      "target": "function:src/camera_manager.vala:teardown_pipeline",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/photo_naming.vala",
+      "target": "class:src/photo_naming.vala:PhotoNaming",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/photo_naming.vala",
+      "target": "function:src/photo_naming.vala:generate_filename",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/photo_naming.vala",
+      "target": "function:src/photo_naming.vala:photos_directory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/window.vala",
+      "target": "class:src/window.vala:Window",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/window.vala",
+      "target": "function:src/window.vala:build_ui",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/window.vala",
+      "target": "function:src/window.vala:on_key_pressed",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/main.vala",
+      "target": "function:src/main.vala:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_camera_labeler.vala",
+      "target": "function:tests/test_camera_labeler.vala:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tests/test_photo_naming.vala",
+      "target": "function:tests/test_photo_naming.vala:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/application.vala",
+      "target": "class:src/application.vala:Application",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/camera_device.vala",
+      "target": "class:src/camera_device.vala:CameraDevice",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/camera_discovery.vala",
+      "target": "class:src/camera_discovery.vala:CameraDiscovery",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/camera_discovery.vala",
+      "target": "function:src/camera_discovery.vala:discover_capture_device_paths",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/camera_labeler.vala",
+      "target": "class:src/camera_labeler.vala:CameraLabeler",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/camera_labeler.vala",
+      "target": "function:src/camera_labeler.vala:assign_labels",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/camera_manager.vala",
+      "target": "class:src/camera_manager.vala:CameraManager",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/camera_manager.vala",
+      "target": "function:src/camera_manager.vala:capture_photo",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/photo_naming.vala",
+      "target": "class:src/photo_naming.vala:PhotoNaming",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/photo_naming.vala",
+      "target": "function:src/photo_naming.vala:generate_filename",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/photo_naming.vala",
+      "target": "function:src/photo_naming.vala:photos_directory",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/window.vala",
+      "target": "class:src/window.vala:Window",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:src/camera_manager.vala:CameraManager",
+      "target": "function:src/camera_discovery.vala:discover_capture_device_paths",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:src/camera_manager.vala:CameraManager",
+      "target": "function:src/camera_labeler.vala:assign_labels",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/camera_manager.vala:capture_photo",
+      "target": "function:src/photo_naming.vala:photos_directory",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/camera_manager.vala:capture_photo",
+      "target": "function:src/photo_naming.vala:generate_filename",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/window.vala:on_key_pressed",
+      "target": "function:src/camera_manager.vala:capture_photo",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main.vala",
+      "target": "file:src/application.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/application.vala",
+      "target": "file:src/window.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/application.vala",
+      "target": "file:src/config.vala.in",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/application.vala",
+      "target": "file:data/cam.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/window.vala",
+      "target": "file:src/camera_manager.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/window.vala",
+      "target": "file:data/cam.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/camera_manager.vala",
+      "target": "file:src/camera_device.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data/meson.build",
+      "target": "file:data/cam.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data/meson.build",
+      "target": "file:data/org.brucevanhorn.Cam.desktop",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/meson.build",
+      "target": "file:src/main.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/meson.build",
+      "target": "file:src/application.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/meson.build",
+      "target": "file:src/window.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/meson.build",
+      "target": "file:src/photo_naming.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/meson.build",
+      "target": "file:src/camera_device.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/meson.build",
+      "target": "file:src/camera_labeler.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/meson.build",
+      "target": "file:src/camera_discovery.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/meson.build",
+      "target": "file:src/camera_manager.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/meson.build",
+      "target": "file:src/config.vala.in",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tests/meson.build",
+      "target": "file:tests/test_photo_naming.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tests/meson.build",
+      "target": "file:src/photo_naming.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tests/meson.build",
+      "target": "file:tests/test_camera_labeler.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tests/meson.build",
+      "target": "file:src/camera_labeler.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tests/meson.build",
+      "target": "file:src/camera_device.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:meson.build",
+      "target": "file:src/meson.build",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:meson.build",
+      "target": "file:data/meson.build",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:meson.build",
+      "target": "file:tests/meson.build",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data/org.brucevanhorn.Cam.desktop",
+      "target": "file:src/main.vala",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-07-17-native-camera-app-design.md",
+      "target": "file:src/camera_manager.vala",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-07-17-native-camera-app-design.md",
+      "target": "file:src/window.vala",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-07-17-native-camera-app-design.md",
+      "target": "file:src/photo_naming.vala",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-07-17-native-camera-app-design.md",
+      "target": "file:meson.build",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-07-17-native-camera-app.md",
+      "target": "file:src/photo_naming.vala",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-07-17-native-camera-app.md",
+      "target": "file:src/camera_device.vala",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-07-17-native-camera-app.md",
+      "target": "file:src/camera_labeler.vala",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-07-17-native-camera-app.md",
+      "target": "file:src/camera_discovery.vala",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-07-17-native-camera-app.md",
+      "target": "file:src/camera_manager.vala",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-07-17-native-camera-app.md",
+      "target": "file:src/window.vala",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-07-17-native-camera-app.md",
+      "target": "file:data/org.brucevanhorn.Cam.desktop",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-07-17-native-camera-app.md",
+      "target": "file:data/meson.build",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-07-17-native-camera-app.md",
+      "target": "document:docs/superpowers/specs/2026-07-17-native-camera-app-design.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/photo_naming.vala",
+      "target": "file:tests/test_photo_naming.vala",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/camera_labeler.vala",
+      "target": "file:tests/test_camera_labeler.vala",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/camera_device.vala",
+      "target": "file:tests/test_camera_labeler.vala",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:ui",
+      "name": "Presentation Layer",
+      "description": "The GTK4/libadwaita application shell and window UI \u2014 app bootstrap, the camera-first window with live preview and shutter controls, and the stylesheet driving the shutter-flash overlay.",
+      "nodeIds": [
+        "file:src/main.vala",
+        "file:src/application.vala",
+        "file:src/window.vala",
+        "file:data/cam.css"
+      ]
+    },
+    {
+      "id": "layer:service",
+      "name": "Camera Domain & Service Layer",
+      "description": "The core camera business logic: GStreamer pipeline orchestration and photo capture in CameraManager, plus the supporting device-discovery, labeling, naming, and data-model code it depends on.",
+      "nodeIds": [
+        "file:src/camera_manager.vala",
+        "file:src/camera_device.vala",
+        "file:src/camera_discovery.vala",
+        "file:src/camera_labeler.vala",
+        "file:src/photo_naming.vala"
+      ]
+    },
+    {
+      "id": "layer:config",
+      "name": "Configuration",
+      "description": "Build-time and tooling configuration, including the generated Cam.Config namespace and the Understand-Anything analysis tool's own settings/ignore file.",
+      "nodeIds": [
+        "file:src/config.vala.in",
+        "config:.understand-anything/config.json",
+        "file:.understand-anything/.understandignore"
+      ]
+    },
+    {
+      "id": "layer:infrastructure",
+      "name": "Build System & Packaging",
+      "description": "Meson build definitions for the root project, sources, and data, plus the GNOME desktop entry that registers and packages the compiled 'cam' binary as a launchable application.",
+      "nodeIds": [
+        "file:meson.build",
+        "file:src/meson.build",
+        "file:data/meson.build",
+        "file:tests/meson.build",
+        "file:data/org.brucevanhorn.Cam.desktop"
+      ]
+    },
+    {
+      "id": "layer:test",
+      "name": "Testing",
+      "description": "GLib.Test unit tests validating the camera-labeling and photo-naming logic against their production Vala sources.",
+      "nodeIds": [
+        "file:tests/test_camera_labeler.vala",
+        "file:tests/test_photo_naming.vala"
+      ]
+    },
+    {
+      "id": "layer:documentation",
+      "name": "Documentation",
+      "description": "The approved design specification and implementation plan describing the native camera app's architecture, camera discovery/switching, capture flow, and packaging.",
+      "nodeIds": [
+        "document:docs/superpowers/plans/2026-07-17-native-camera-app.md",
+        "document:docs/superpowers/specs/2026-07-17-native-camera-app-design.md"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Project Vision & Architecture",
+      "description": "This approved design spec is the closest thing this project has to a README: it lays out the goal of a native GTK4/libadwaita camera app for the Getac V110 G3, and covers architecture, camera discovery/switching, photo capture, UI layout, error handling, and future QR-detection extensibility. Read this first to understand *why* the code is organized the way you're about to see, before diving into main.vala in the next step.",
+      "nodeIds": [
+        "document:docs/superpowers/specs/2026-07-17-native-camera-app-design.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Application Entry Point",
+      "description": "main.vala is where execution actually begins: it initializes GStreamer with gst_init() before handing control to Cam.Application.run(). Initializing GStreamer here, once, before any pipeline element is touched, is what makes the camera pipelines in later steps safe to construct. This is depth 0 of the dependency graph \u2014 everything else in the tour is reached by following what this file depends on.",
+      "nodeIds": [
+        "file:src/main.vala"
+      ],
+      "languageLesson": "Vala's `public static int main(string[] args)` compiles down to a real C main() via the GObject runtime, so a Vala entry point is indistinguishable from a hand-written C one at the binary level."
+    },
+    {
+      "order": 3,
+      "title": "Application Bootstrap",
+      "description": "Cam.Application, defined here, extends Adw.Application and overrides the GTK lifecycle vfuncs: startup() loads the app's CSS stylesheet, and activate() constructs the main window. It depends on the generated Config namespace (Step 5) to locate that stylesheet at its installed path, and on window.vala (Step 4) for the UI itself \u2014 this file is the glue between main.vala's process bootstrap and the actual camera experience.",
+      "nodeIds": [
+        "file:src/application.vala"
+      ],
+      "languageLesson": "GTK4 apps prefer overriding lifecycle vfuncs (startup, activate, shutdown) over manually connecting to an 'activate' signal \u2014 libadwaita's Adw.Application adds style-manager integration on top of GTK's GApplication base."
+    },
+    {
+      "order": 4,
+      "title": "The Camera Window & Stylesheet",
+      "description": "window.vala builds the camera-first UI described in the design spec: a live preview, shutter and camera-switch buttons, a shutter-flash overlay, and empty/error states, plus keyboard shortcuts. It depends directly on data/cam.css, a tiny stylesheet whose only job is to define the white background used by the flash animation that fires after a photo is captured \u2014 proof that not every visual effect needs to live in application code.",
+      "nodeIds": [
+        "file:src/window.vala",
+        "file:data/cam.css"
+      ],
+      "languageLesson": "GTK4 favors driving animations through CSS transitions triggered by toggling a widget's style class, rather than hand-rolling frame-by-frame animation logic in application code."
+    },
+    {
+      "order": 5,
+      "title": "Build-Time Configuration",
+      "description": "config.vala.in isn't hand-written Vala at all \u2014 it's a Meson configure_file template that gets the install-time DATADIR path substituted in during the build, producing the real Cam.Config namespace that application.vala (Step 3) reads to find its stylesheet. This is how the build system hands a compile-time constant to runtime code without hardcoding paths.",
+      "nodeIds": [
+        "file:src/config.vala.in"
+      ],
+      "languageLesson": "Meson's configure_file() does simple @VARIABLE@ text substitution at configure time, emitting a genuine source file that gets compiled alongside hand-written code \u2014 a common way to bake install prefixes into native apps."
+    },
+    {
+      "order": 6,
+      "title": "Camera Orchestration Core",
+      "description": "camera_manager.vala is the heart of the camera domain layer and the file the design spec centers on: it builds and tears down GStreamer preview/capture pipelines, handles camera switching, JPEG-encodes captured photos, and reports pipeline errors back to window.vala (Step 4) via signals. It depends on CameraDevice as its data model (next step) and calls into the discovery and labeling code covered next to know which cameras exist and what to call them.",
+      "nodeIds": [
+        "file:src/camera_manager.vala"
+      ],
+      "languageLesson": "Vala's `signal` keyword generates real GObject signals under the hood; CameraManager emitting an error signal that window.vala connects to is the classic GObject observer pattern, keeping pipeline internals decoupled from UI error display."
+    },
+    {
+      "order": 7,
+      "title": "Camera Discovery, Labeling & Device Model",
+      "description": "These three small files supply CameraManager (Step 6) with its inputs, matching the design plan's dedicated 'camera discovery/labeling' task: camera_discovery.vala enumerates capture-capable V4L2 device paths via GStreamer's device monitor (handling both plain V4L2 and PipeWire-wrapped naming), camera_labeler.vala assigns sequential 'Camera 1', 'Camera 2' labels in discovery order, and camera_device.vala is the plain record tying a device path to its label. Splitting enumeration, labeling, and data from orchestration is what makes the unit tests in Step 9 possible without a real camera.",
+      "nodeIds": [
+        "file:src/camera_discovery.vala",
+        "file:src/camera_labeler.vala",
+        "file:src/camera_device.vala"
+      ],
+      "languageLesson": "A Vala class with no behavior, just properties, compiles to a minimal GObject-derived type \u2014 keeping CameraDevice a pure data holder makes the pure functions that consume it trivial to unit test."
+    },
+    {
+      "order": 8,
+      "title": "Photo Naming & Storage",
+      "description": "photo_naming.vala generates timestamped filenames (IMG_YYYYMMDD_HHMMSS.jpg) and resolves the user's Pictures directory \u2014 both called directly by CameraManager's capture_photo (Step 6) when saving a shot. Keeping this logic in its own file isolates a pure, side-effect-light concern from the stateful GStreamer pipeline code around it, and again enables straightforward unit testing.",
+      "nodeIds": [
+        "file:src/photo_naming.vala"
+      ],
+      "languageLesson": "GLib's Environment.get_user_special_dir() is the portable, desktop-environment-aware way to resolve XDG user directories like Pictures, rather than hardcoding '~/Pictures'."
+    },
+    {
+      "order": 9,
+      "title": "Unit Testing the Domain Logic",
+      "description": "These GLib.Test suites validate the pure-logic files from Steps 7 and 8: one confirms assign_labels produces sequential labels in discovery order (and handles an empty device list), the other confirms generate_filename produces correctly zero-padded timestamps. Both compile directly against the production Vala sources rather than mocks \u2014 living proof of why camera_labeler and photo_naming were kept free of GStreamer or GTK dependencies.",
+      "nodeIds": [
+        "file:tests/test_camera_labeler.vala",
+        "file:tests/test_photo_naming.vala"
+      ],
+      "languageLesson": "GLib.Test registers cases with Test.add_func and asserts with assert_true/assert_cmpstr; a Vala test suite is just an ordinary compiled executable that `meson test` runs and interprets via TAP output."
+    },
+    {
+      "order": 10,
+      "title": "Build System & Packaging",
+      "description": "The root meson.build declares the Vala/C project and its GTK4, libadwaita, and GStreamer dependencies, then delegates via subdir() to src/meson.build (compiles every Vala source plus the generated config.vala from Step 5 into the 'cam' executable), data/meson.build (installs the stylesheet and desktop entry), and tests/meson.build (builds and runs the two test executables from Step 9). This four-file hierarchy is what turns everything toured so far into an actual installable Linux application.",
+      "nodeIds": [
+        "file:meson.build",
+        "file:src/meson.build",
+        "file:data/meson.build",
+        "file:tests/meson.build"
+      ],
+      "languageLesson": "Meson composes a project from per-directory build fragments via subdir(), each contributing targets the parent aggregates \u2014 avoiding one monolithic build file as the project grows."
+    },
+    {
+      "order": 11,
+      "title": "Desktop Integration",
+      "description": "The GNOME desktop entry registers the compiled 'cam' binary (Step 2) as a launchable 'Camera' application in the app grid, installed by data/meson.build (Step 10). This is the last link in the chain: it's what lets a user on the Getac V110 G3 actually find and launch the app you've just toured, closing the loop from source code to installed application.",
+      "nodeIds": [
+        "file:data/org.brucevanhorn.Cam.desktop"
+      ],
+      "languageLesson": "Freedesktop .desktop files are INI-style text with a [Desktop Entry] section and standardized keys like Exec, Icon, and Categories that desktop shells parse to build application launchers \u2014 no compilation required."
+    },
+    {
+      "order": 12,
+      "title": "Implementation Roadmap",
+      "description": "The nine-task implementation plan documents the same build-out order this tour just followed: build setup, scaffolding, photo naming, camera discovery/labeling, live preview wiring, camera switching, photo capture, pipeline error handling, and desktop packaging, each task linked to the source files it touches. Reading it alongside the design spec from Step 1 shows how an approved architecture became a concrete, ordered sequence of engineering work \u2014 and gives you a map for extending the app yourself.",
+      "nodeIds": [
+        "document:docs/superpowers/plans/2026-07-17-native-camera-app.md"
+      ]
+    }
+  ]
+}

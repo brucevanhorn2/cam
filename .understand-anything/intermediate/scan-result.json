@@ -1,0 +1,173 @@
+{
+  "name": "cam",
+  "description": "cam is a GTK4/libadwaita camera application written in Vala that uses GStreamer for video capture, built with the Meson build system.",
+  "languages": [
+    "build",
+    "css",
+    "desktop",
+    "in",
+    "json",
+    "markdown",
+    "vala"
+  ],
+  "frameworks": [
+    "GTK4",
+    "libadwaita",
+    "GStreamer",
+    "Meson"
+  ],
+  "files": [
+    {
+      "path": ".understand-anything/.understandignore",
+      "language": "unknown",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": ".understand-anything/config.json",
+      "language": "json",
+      "sizeLines": 1,
+      "fileCategory": "config"
+    },
+    {
+      "path": "data/cam.css",
+      "language": "css",
+      "sizeLines": 3,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "data/meson.build",
+      "language": "build",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data/org.brucevanhorn.Cam.desktop",
+      "language": "desktop",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-17-native-camera-app.md",
+      "language": "markdown",
+      "sizeLines": 1098,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-07-17-native-camera-app-design.md",
+      "language": "markdown",
+      "sizeLines": 132,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "meson.build",
+      "language": "build",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/application.vala",
+      "language": "vala",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/camera_device.vala",
+      "language": "vala",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/camera_discovery.vala",
+      "language": "vala",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/camera_labeler.vala",
+      "language": "vala",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/camera_manager.vala",
+      "language": "vala",
+      "sizeLines": 187,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/config.vala.in",
+      "language": "in",
+      "sizeLines": 3,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main.vala",
+      "language": "vala",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/meson.build",
+      "language": "build",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/photo_naming.vala",
+      "language": "vala",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/window.vala",
+      "language": "vala",
+      "sizeLines": 150,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/meson.build",
+      "language": "build",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_camera_labeler.vala",
+      "language": "vala",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/test_photo_naming.vala",
+      "language": "vala",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    }
+  ],
+  "totalFiles": 21,
+  "filteredByIgnore": 0,
+  "estimatedComplexity": "small",
+  "importMap": {
+    ".understand-anything/.understandignore": [],
+    ".understand-anything/config.json": [],
+    "data/cam.css": [],
+    "data/meson.build": [],
+    "data/org.brucevanhorn.Cam.desktop": [],
+    "docs/superpowers/plans/2026-07-17-native-camera-app.md": [],
+    "docs/superpowers/specs/2026-07-17-native-camera-app-design.md": [],
+    "meson.build": [],
+    "src/application.vala": [],
+    "src/camera_device.vala": [],
+    "src/camera_discovery.vala": [],
+    "src/camera_labeler.vala": [],
+    "src/camera_manager.vala": [],
+    "src/config.vala.in": [],
+    "src/main.vala": [],
+    "src/meson.build": [],
+    "src/photo_naming.vala": [],
+    "src/window.vala": [],
+    "tests/meson.build": [],
+    "tests/test_camera_labeler.vala": [],
+    "tests/test_photo_naming.vala": []
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "e8459d2c3f9b67645381d64ee6a514f42c8320ec",
+  "generatedAt": "2026-07-19T02:00:50.063Z",
+  "files": {
+    ".understand-anything/.understandignore": {
+      "filePath": ".understand-anything/.understandignore",
+      "contentHash": "af7afe9c2516c3fdd699b5afb0a24d8a56c40555dce706a70187dca8983df719",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": false
+    },
+    ".understand-anything/config.json": {
+      "filePath": ".understand-anything/config.json",
+      "contentHash": "e6e1895a8e3cb71f76daebccd84c4fc9877d8a88fb75e476ca22a320e69d4995",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "data/cam.css": {
+      "filePath": "data/cam.css",
+      "contentHash": "bc6d89462e651cdcb1ce15973add2a810ced49c494b17bc5c31ebd19c53c207c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "data/meson.build": {
+      "filePath": "data/meson.build",
+      "contentHash": "6dc63d95ca2f6541bf98efc6dcd783efd66fbfa816cfccd65ceaae53eda5fc23",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "data/org.brucevanhorn.Cam.desktop": {
+      "filePath": "data/org.brucevanhorn.Cam.desktop",
+      "contentHash": "a20657ffca5941ca8b6ffb886c938375866d56a88f0caf755f9c5b038704b326",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "docs/superpowers/plans/2026-07-17-native-camera-app.md": {
+      "filePath": "docs/superpowers/plans/2026-07-17-native-camera-app.md",
+      "contentHash": "51ca1d15df44c307c49b1d42abf7bee05e50db891e4a67d58d404ba9c5a5c92e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1099,
+      "hasStructuralAnalysis": true
+    },
+    "docs/superpowers/specs/2026-07-17-native-camera-app-design.md": {
+      "filePath": "docs/superpowers/specs/2026-07-17-native-camera-app-design.md",
+      "contentHash": "a4905003f923676dc624c3191b15eadb4b80cc5bf482c58187788a498f15a351",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 133,
+      "hasStructuralAnalysis": true
+    },
+    "meson.build": {
+      "filePath": "meson.build",
+      "contentHash": "2a1654a2deeb2a5a2c5d1867e2ab613ff51f80ee4591486a77c8c0e800e8d9bc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "src/application.vala": {
+      "filePath": "src/application.vala",
+      "contentHash": "2b7d6ef3e04e445bb7781e3c9243c901726afc667422efbb9d5f26e84c66991b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": false
+    },
+    "src/camera_device.vala": {
+      "filePath": "src/camera_device.vala",
+      "contentHash": "5c455a80dd182a576c8e32959aae4ac309f5f41bf9b7de1892ebd8a2b1d290ce",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": false
+    },
+    "src/camera_discovery.vala": {
+      "filePath": "src/camera_discovery.vala",
+      "contentHash": "63aff668a97b74097e8e2751e78577c46f15cfa25559db7fe02221c8091f69d1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 43,
+      "hasStructuralAnalysis": false
+    },
+    "src/camera_labeler.vala": {
+      "filePath": "src/camera_labeler.vala",
+      "contentHash": "37688df60d50804f5b8124a6293ccbd6c709fe3162a9a6dce69a2f19bc6b27f9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "src/camera_manager.vala": {
+      "filePath": "src/camera_manager.vala",
+      "contentHash": "951afe2ba93df00fa56105df84450a17ca350fb494ff461962f50be109ce4f61",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 188,
+      "hasStructuralAnalysis": false
+    },
+    "src/config.vala.in": {
+      "filePath": "src/config.vala.in",
+      "contentHash": "00efc3fedac2bd8751a73d4503a71c14d35f1458486b374f1f169d7b32d6c824",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "src/main.vala": {
+      "filePath": "src/main.vala",
+      "contentHash": "bf842f2c2124195bc6d6cc3820cfb8ef8465020c805ea4e890a68a42df7b16ac",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "src/meson.build": {
+      "filePath": "src/meson.build",
+      "contentHash": "9c9766e1b3231937483aa63f9d4ee4af79a3a9bf8866c0acbb961f594b0f6296",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    "src/photo_naming.vala": {
+      "filePath": "src/photo_naming.vala",
+      "contentHash": "f9145b644995880745359e1d1852fb6e5b5844fe07b2736cf7accd89c538b4bc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": false
+    },
+    "src/window.vala": {
+      "filePath": "src/window.vala",
+      "contentHash": "a4563ae86c813a5662e33a4cb1e0b2de75a3e96dbad11a8689a784acfa23e195",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 151,
+      "hasStructuralAnalysis": false
+    },
+    "tests/meson.build": {
+      "filePath": "tests/meson.build",
+      "contentHash": "53c4f8b493f5e18003687518746f69b6e4c6d7db503fdcf6d8490faed47592f2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": false
+    },
+    "tests/test_camera_labeler.vala": {
+      "filePath": "tests/test_camera_labeler.vala",
+      "contentHash": "42d0498c5cd9a8414795b51c2241d9c6457396df85cbb802d35025236dc6970a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    "tests/test_photo_naming.vala": {
+      "filePath": "tests/test_photo_naming.vala",
+      "contentHash": "07b0b3b36d886c286f06415dfdf17cdb96c24cd56f0e6efef35ef4f029673cd5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": false
+    }
+  }
+}
