@@ -73,6 +73,24 @@ tests/  Unit tests
 docs/   Design notes and implementation plans
 ```
 
+## Knowledge graph
+
+This repo includes a generated knowledge graph
+(`.understand-anything/knowledge-graph.json`) describing Cam's architecture:
+components, call relationships, layers, and a guided tour of the codebase.
+It was produced with the [Understand-Anything](https://github.com/Lum1104/Understand-Anything)
+Claude Code plugin, which is enabled automatically for this project via
+`.claude/settings.json`.
+
+To explore it interactively, open this repo in Claude Code and run:
+
+```
+/understand-anything:understand-dashboard
+```
+
+This starts a local dashboard for browsing the graph and tour. To
+regenerate the graph after making changes, run `/understand-anything:understand`.
+
 ## License
 
 Cam is licensed under the [MIT License](LICENSE).
