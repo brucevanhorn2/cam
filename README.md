@@ -1,6 +1,8 @@
 # Cam
 
-A simple, native camera app for the GNOME desktop. Built with GTK4 and
+I recently bought an old-ish [Getac V110 (Gen 3)](https://www.ruggedpcreview.com/3_notebooks_getac_v110_g3.htmlhttps://www.ruggedpcreview.com/3_notebooks_getac_v110_g3.html) to restore for fun.  Getac is 100% in bed with Microsoft but I want to run Ubuntu 26.  I also want the Getac to do everything my old iPad can do.  There isn't a simple camera app since the gen 3 doesn't have a hardware TPM, so won't run Win 11.  Even if it did, the Microsoft bloat is real and it would probably be dog slow (sorry to all the fast dogs out there).  I wanted something like Apple's camera app on the iPad.  I guess Cheese is OK, but I thought it would be fun to make my own.  I also learned about the Vala language -- like C# but compiles to C? Has bindings to GTK?  That's cool, so I usd it.
+
+The result is a simple, native camera app for the GNOME desktop. Built with GTK4 and
 libadwaita, Cam gives you a live camera preview and one-click photo capture
 with the look and feel of a modern GNOME app.
 
