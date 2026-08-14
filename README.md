@@ -10,7 +10,8 @@ with the look and feel of a modern GNOME app.
 
 - Live camera preview via GStreamer
 - One-click photo capture, with a shutter flash and save-confirmation toast
-- Switch between multiple connected cameras (button or `C` key)
+- Pick from any connected camera by name (menu button), or cycle through
+  them with the `C` key
 - Photos saved as timestamped JPEGs (`IMG_YYYYMMDD_HHMMSS.jpg`) to your
   Pictures folder
 - Friendly empty/error states when no camera is found or the pipeline fails

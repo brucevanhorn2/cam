@@ -14,7 +14,9 @@ namespace Cam {
         private uint bus_watch_id = 0;
 
         public CameraManager () {
-            devices = CameraLabeler.assign_labels (CameraDiscovery.discover_capture_device_paths ());
+            string[] names;
+            var paths = CameraDiscovery.discover_capture_device_paths (out names);
+            devices = CameraLabeler.assign_labels (paths, names);
         }
 
         public bool has_cameras () {
@@ -32,8 +34,15 @@ namespace Cam {
             if (devices.length < 2) {
                 return;
             }
+            select_camera ((current_index + 1) % devices.length);
+        }
+
+        public void select_camera (int index) {
+            if (index < 0 || index >= devices.length || index == current_index) {
+                return;
+            }
             teardown_pipeline ();
-            current_index = (current_index + 1) % devices.length;
+            current_index = index;
             build_pipeline (devices[current_index].path);
         }
 

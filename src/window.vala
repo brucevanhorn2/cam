@@ -3,7 +3,8 @@ namespace Cam {
         private CameraManager manager;
         private Gtk.Stack content_stack;
         private Gtk.Picture picture;
-        private Gtk.Button switch_button;
+        private Gtk.MenuButton camera_menu_button;
+        private Gtk.Popover camera_popover;
         private Gtk.Revealer flash_revealer;
         private Adw.ToastOverlay toast_overlay;
 
@@ -30,7 +31,7 @@ namespace Cam {
                 manager.start ();
             }
 
-            switch_button.set_sensitive (manager.devices.length > 1);
+            camera_menu_button.set_sensitive (manager.devices.length > 1);
 
             var key_controller = new Gtk.EventControllerKey ();
             key_controller.key_pressed.connect (on_key_pressed);
@@ -47,12 +48,15 @@ namespace Cam {
             var toolbar_view = new Adw.ToolbarView ();
             toolbar_view.add_top_bar (header);
 
-            switch_button = new Gtk.Button ();
-            switch_button.set_icon_name ("view-refresh-symbolic");
-            switch_button.set_tooltip_text ("Switch camera");
-            switch_button.add_css_class ("circular");
-            switch_button.clicked.connect (() => manager.switch_camera ());
-            header.pack_end (switch_button);
+            camera_popover = new Gtk.Popover ();
+            camera_popover.show.connect (populate_camera_popover);
+
+            camera_menu_button = new Gtk.MenuButton ();
+            camera_menu_button.set_icon_name ("camera-switch-symbolic");
+            camera_menu_button.set_tooltip_text ("Choose camera");
+            camera_menu_button.add_css_class ("circular");
+            camera_menu_button.set_popover (camera_popover);
+            header.pack_end (camera_menu_button);
 
             content_stack = new Gtk.Stack ();
 
@@ -108,6 +112,37 @@ namespace Cam {
             toast_overlay = new Adw.ToastOverlay ();
             toast_overlay.set_child (toolbar_view);
             set_content (toast_overlay);
+        }
+
+        private void populate_camera_popover () {
+            var list = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
+
+            for (int i = 0; i < manager.devices.length; i++) {
+                var device = manager.devices[i];
+
+                var row = new Gtk.Button ();
+                row.add_css_class ("flat");
+
+                var row_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 8);
+                var check = new Gtk.Image ();
+                check.set_pixel_size (16);
+                if (i == manager.current_index) {
+                    check.set_from_icon_name ("object-select-symbolic");
+                }
+                row_box.append (check);
+                row_box.append (new Gtk.Label (device.label));
+                row.set_child (row_box);
+
+                int index = i;
+                row.clicked.connect (() => {
+                    manager.select_camera (index);
+                    camera_popover.popdown ();
+                });
+
+                list.append (row);
+            }
+
+            camera_popover.set_child (list);
         }
 
         private void on_preview_ready (Gdk.Paintable paintable) {

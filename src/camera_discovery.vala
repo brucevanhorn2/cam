@@ -1,11 +1,12 @@
 namespace Cam {
     public class CameraDiscovery : GLib.Object {
-        public static string[] discover_capture_device_paths () {
+        public static string[] discover_capture_device_paths (out string[] names) {
             var monitor = new Gst.DeviceMonitor ();
             monitor.add_filter ("Video/Source", null);
             monitor.start ();
 
-            var found = new GLib.List<string> ();
+            var found_paths = new GLib.List<string> ();
+            var found_names = new GLib.List<string> ();
             foreach (Gst.Device device in monitor.get_devices ()) {
                 Gst.Structure? props = device.get_properties ();
                 if (props == null) {
@@ -24,18 +25,27 @@ namespace Cam {
                 }
 
                 if (path != null) {
-                    found.append (path);
+                    found_paths.append (path);
+                    found_names.append (device.get_display_name () ?? "");
                 }
             }
 
             monitor.stop ();
 
-            var paths = new string[found.length ()];
+            var paths = new string[found_paths.length ()];
             int i = 0;
-            foreach (string path in found) {
+            foreach (string path in found_paths) {
                 paths[i] = path;
                 i++;
             }
+
+            names = new string[found_names.length ()];
+            i = 0;
+            foreach (string name in found_names) {
+                names[i] = name;
+                i++;
+            }
+
             return paths;
         }
     }
